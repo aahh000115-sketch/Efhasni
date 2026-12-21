@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a35">
+<title>شخّص | مساعد تشخيص أعطال السيارات</title>
+<style>
+:root{color-scheme:dark;--bg:#091226;--panel:#121f3b;--panel2:#0d1930;--line:#293d62;--blue:#315efb;--blue2:#527cff;--text:#f5f7ff;--muted:#a9b7d2;--green:#39c6a3;--amber:#f0b75a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182b55 0,#091226 58%);font-family:Tahoma,Arial,sans-serif;color:var(--text);min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 15px 42px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#416cff,#203baf);display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 8px 24px #315efb55}
+h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:5px}.pill{margin-right:auto;border:1px solid #38538c;color:#b9caff;border-radius:30px;padding:7px 10px;font-size:11px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tab{background:#111e38;border:1px solid var(--line);color:#c6d2ed;border-radius:12px;padding:11px 5px;font-size:13px}.tab.active{background:#203d91;border-color:#527cff;color:white}
+.card{background:linear-gradient(160deg,rgba(19,33,62,.98),rgba(13,25,48,.98));border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 12px 28px #0002}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:15px 0 8px;color:#dce6ff}
+label{display:block;color:#c8d5ef;font-size:12px;margin:12px 0 6px}
+input,select,textarea{width:100%;background:#09152b;color:white;border:1px solid #344a70;border-radius:11px;padding:12px;font-size:15px;outline:none;font-family:inherit}
+textarea{min-height:88px;resize:vertical;line-height:1.6}input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 2px #527cff22}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:white;font-weight:bold;font-size:15px;padding:13px 16px;width:100%;margin-top:15px}.btn.secondary{background:#1a2b4c;border:1px solid #405982;color:#dce6ff}.btn.small{width:auto;margin:0;padding:8px 12px;font-size:12px}
+.note{color:var(--muted);font-size:11px;line-height:1.8;margin-top:10px}.hidden{display:none!important}.result-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tag{display:inline-block;border-radius:20px;padding:6px 10px;background:#173d43;color:#83e8d1;font-size:11px}.tag.warn{background:#49371c;color:#ffd58b}.tag.bad{background:#4b252c;color:#ffb3b3}
+p{line-height:1.8;color:#d8e2f5;font-size:13px}li{margin:8px 0;line-height:1.75;color:#d8e2f5;font-size:13px}.warning{border-right:3px solid var(--amber);background:#352b1d;padding:11px;border-radius:9px;color:#ffe0a7;line-height:1.8;font-size:12px;margin-top:13px}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric div{background:#0a1730;border:1px solid #293d62;border-radius:11px;padding:10px}.metric b{display:block;font-size:12px;margin-bottom:5px}.metric span{font-size:12px;color:var(--muted)}
+.report{border-top:1px solid var(--line);padding:12px 0}.report:first-child{border-top:0}.report strong{font-size:13px}.report p{margin:5px 0}.footer{text-align:center;color:#8192b2;font-size:10px;margin:22px 0 0;line-height:1.8}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.pill{font-size:10px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">ش</div><div><h1>شخّص</h1><div class="sub">مساعد فحص وتشخيص أعطال السيارات</div></div><div class="pill">نسخة تجريبية 0.2</div></header>
+
+<nav class="tabs">
+<button class="tab active" data-tab="diagnose">التشخيص</button>
+<button class="tab" data-tab="codes">مكتبة الأكواد</button>
+<button class="tab" data-tab="history">سجل الفحوصات</button>
+</nav>
+
+<section id="diagnose" class="page">
+<div class="card">
+<h2>١. بيانات السيارة</h2>
+<div class="grid">
+<div><label for="make">الشركة</label><select id="make"><option>تويوتا</option><option>لكزس</option><option>نيسان</option><option>هيونداي</option><option>كيا</option><option>أخرى</option></select></div>
+<div><label for="model">الموديل</label><input id="model" value="أفالون"></div>
+<div><label for="year">سنة الصنع</label><input id="year" type="number" value="2015" min="1980" max="2035"></div>
+<div><label for="engine">المحرك</label><input id="engine" value="2GR-FE"></div>
+</div>
+<label for="vin">رقم الهيكل VIN (اختياري)</label><input id="vin" maxlength="17" placeholder="17 خانة — إن توفر">
+<p class="note">تأكد من رمز المحرك والسوق والمواصفات قبل اعتماد أي إجراء خاص بالمصنع.</p>
+</div>
+
+<div class="card">
+<h2>٢. بيانات الفحص والعَرَض</h2>
+<label for="code">كود العطل DTC</label><input id="code" placeholder="مثال: P0335" autocapitalize="characters" autocomplete="off">
+<label for="symptom">وصف الأعراض</label><textarea id="symptom" placeholder="متى يظهر العَرَض؟ بارد أم حار؟ عند التشغيل أم أثناء القيادة؟ وهل توجد لمبات تحذير؟"></textarea>
+<div class="grid">
+<div><label for="condition">ظرف ظهور العَرَض</label><select id="condition"><option value="">غير محدد</option><option>عند التشغيل البارد</option><option>بعد ارتفاع الحرارة</option><option>على السلانسيه</option><option>مع الدعس</option><option>أثناء القيادة</option><option>طوال الوقت</option></select></div>
+<div><label for="severity">شدة المشكلة</label><select id="severity"><option>غير محددة</option><option>خفيفة</option><option>متوسطة</option><option>شديدة</option></select></div>
+</div>
+<button class="btn" id="run">حلّل بيانات الفحص</button>
+<div class="note">التحليل هنا يعتمد على مكتبة محلية أولية وقواعد إرشادية، وليس ذكاءً اصطناعيًا متصلًا أو قراءة مباشرة من كمبيوتر السيارة.</div>
+</div>
+<div id="result" class="card hidden" aria-live="polite"></div>
+</section>
+
+<section id="codes" class="page hidden">
+<div class="card"><h2>مكتبة أكواد OBD-II الأولية</h2>
+<label for="searchCode">ابحث برقم الكود أو الوصف</label><input id="searchCode" placeholder="مثال P0300 أو misfire">
+<div id="codeList"></div>
+<p class="note">هذه مكتبة بداية وليست قاعدة بيانات مصنع شاملة. قد تختلف إجراءات الفحص حسب الشركة والمحرك والسوق.</p>
+</div>
+</section>
+
+<section id="history" class="page hidden">
+<div class="card"><div class="result-head"><h2>سجل الفحوصات على هذا الجهاز</h2><button class="btn secondary small" id="clearHistory">مسح السجل</button></div><div id="historyList"></div><p class="note">يُحفظ السجل محليًا داخل التطبيق على هذا الجهاز فقط.</p></div>
+</section>
+
+<div class="footer">شخّص • مساعد أولي للفحص<br>لا تستبدل أي قطعة اعتمادًا على الكود وحده. التشخيص النهائي يتطلب قياسات وفحصًا مناسبًا.</div>
+</main>
+<script>
+const DB={
+P0335:{name:"دائرة حساس موضع عمود المرفق (الكرنك)",meaning:"يشير إلى خلل مكتشف في دائرة إشارة حساس موضع عمود المرفق. لا يثبت وحده أن الحساس تالف.",causes:["خلل في الحساس نفسه.","قطع أو تماس أو تلف في الأسلاك.","ارتخاء أو تآكل في الموصلات.","مشكلة في التغذية أو الأرضي أو إشارة الدائرة."],checks:["اقرأ حالة الكود وبيانات Freeze Frame قبل مسحه.","افحص ضفيرة الحساس والموصل بحثًا عن قطع أو احتكاك أو زيت أو تآكل.","تحقق من التغذية والأرضي وفق مخطط السيارة الصحيح.","اختبر الإشارة بأداة مناسبة وقارنها بمواصفات المصنع."],risk:"قد يسبب صعوبة تشغيل أو توقف المحرك. إذا توقف المحرك أثناء القيادة، أوقف الاستخدام وافحص السيارة."},
+P0300:{name:"تقطيع/اختلال احتراق عشوائي أو في عدة أسطوانات",meaning:"رصد الكمبيوتر اختلال احتراق دون تحديد أسطوانة واحدة بشكل ثابت.",causes:["خلل في شمعات الاحتراق أو الكويلات.","خلل في الوقود أو ضغطه أو البخاخات.","تسريب هواء أو خلل في قياس الهواء.","احتمال مشكلة ميكانيكية في المحرك."],checks:["اقرأ أكواد P030x المصاحبة وحدد الأسطوانات المتأثرة.","افحص عدادات misfire والبيانات الحية إن توفرت.","افحص شمعات الاحتراق والكويلات والتوصيلات.","اختبر تسريب الهواء وضغط الوقود والضغط الميكانيكي حسب النتائج."],risk:"إذا كان التقطيع شديدًا أو لمبة المكينة تومض، خفف الحمل وأوقف القيادة عند الضرورة لتجنب تلف المحول الحفاز."},
+P0301:{name:"اختلال احتراق في الأسطوانة 1",meaning:"تم رصد اختلال احتراق منسوب إلى الأسطوانة رقم 1؛ لا يعني ذلك تلقائيًا تلف الكويل أو البخاخ.",causes:["شمعة أو كويل الأسطوانة 1.","بخاخ أو توصيلات الوقود.","تسريب هواء قريب من مجرى الأسطوانة.","مشكلة ضغط أو صمام ميكانيكية."],checks:["افحص عداد التقطيع للأسطوانة 1.","افحص الشمعة والكويل والموصلات.","اختبر البخاخ والتسريب والضغط وفق نتائج الفحص.","لا تبدل القطع عشوائيًا."],risk:"إذا كانت لمبة المكينة تومض أو التقطيع شديدًا، تجنب مواصلة القيادة."},
+P0171:{name:"خليط الوقود فقير — Bank 1",meaning:"الكمبيوتر رصد خليطًا فقيرًا في جهة Bank 1؛ قد يكون السبب هواءً زائدًا أو وقودًا غير كافٍ أو قراءة حساس غير صحيحة.",causes:["تسريب هواء بعد حساس MAF.","اتساخ أو خلل في حساس MAF.","ضغط وقود منخفض أو بخاخات متسخة.","تسريب عادم قبل حساس الأكسجين."],checks:["افحص خراطيم السحب والفاكيوم بحثًا عن تسريب.","راجع قراءات MAF وتصحيحات الوقود STFT/LTFT.","تحقق من ضغط الوقود حسب مواصفات السيارة.","افحص تسريب العادم والحساسات بناءً على القياسات."],risk:"لا تستبدل حساس الأكسجين قبل فحص التسريب والوقود والبيانات الحية."},
+P0174:{name:"خليط الوقود فقير — Bank 2",meaning:"الكمبيوتر رصد خليطًا فقيرًا في جهة Bank 2؛ يلزم مقارنة بيانات الجهتين.",causes:["تسريب هواء أو فاكيوم.","قراءة MAF غير دقيقة.","ضغط وقود منخفض.","تسريب عادم أو مشكلة بخاخات."],checks:["قارن STFT/LTFT بين Bank 1 وBank 2.","افحص مجرى الهواء وخراطيم الفاكيوم.","تحقق من MAF وضغط الوقود.","افحص العادم والبخاخات حسب النتائج."],risk:"لا تعتمد على الكود وحده لتحديد القطعة."},
+P0420:{name:"كفاءة المحول الحفاز أقل من الحد — Bank 1",meaning:"رصد الكمبيوتر كفاءة أقل من الحد المعاير للمحول الحفاز. قد تتأثر النتيجة بتسريب العادم أو خلل الاحتراق أو الحساسات.",causes:["تدهور كفاءة المحول الحفاز.","تسريب في العادم.","اختلال احتراق أو خليط غير صحيح.","خلل في حساس الأكسجين أو أسلاكه."],checks:["تحقق من وجود أكواد احتراق أو خليط مصاحبة.","افحص تسريبات العادم.","راجع بيانات حساسات الأكسجين وفق إجراء المصنع.","لا تستبدل المحول قبل استبعاد الأسباب الأخرى."],risk:"إذا توجد أعراض أخرى أو أكواد مصاحبة، عالج السبب الأساسي أولًا."},
+P0128:{name:"حرارة سائل التبريد أقل من حرارة التنظيم المتوقعة",meaning:"قد يشير إلى أن المحرك لا يصل إلى درجة حرارة التشغيل المتوقعة ضمن ظروف المراقبة.",causes:["ثرموستات عالق مفتوحًا.","قراءة غير دقيقة لحساس حرارة سائل التبريد.","مستوى سائل تبريد غير صحيح أو ظروف تشغيل غير اعتيادية."],checks:["افحص مستوى سائل التبريد والمحرك بارد.","قارن قراءة ECT بحرارة الجو قبل التشغيل.","راقب ارتفاع الحرارة تدريجيًا وقارن بمواصفات المصنع.","افحص الثرموستات والحساس والدائرة حسب النتائج."],risk:"لا تفتح غطاء نظام التبريد والمحرك ساخن."},
+P0101:{name:"مدى/أداء دائرة حساس تدفق الهواء MAF",meaning:"قراءة تدفق الهواء لا تتوافق مع المتوقع مقارنة بظروف تشغيل المحرك.",causes:["اتساخ الحساس أو تلفه.","تسريب أو انسداد في مجرى الهواء.","فلتر هواء أو تركيب غير صحيح.","خلل في الأسلاك أو الموصل."],checks:["افحص مجرى الهواء والفلتر والربط بعد MAF.","افحص الموصل والأسلاك.","راجع قراءة MAF والبيانات الحية تحت ظروف مختلفة.","نظف الحساس فقط بمنظف مخصص إذا سمحت تعليمات المصنع."],risk:"لا تلمس عنصر الحساس ولا تستخدم منظفات غير مخصصة."},
+P0455:{name:"تسريب كبير في نظام تبخير الوقود EVAP",meaning:"رصد النظام تسريبًا كبيرًا أو عدم إحكام في نظام أبخرة الوقود.",causes:["غطاء خزان الوقود غير محكم أو تالف.","خرطوم أو وصلة EVAP مفصولة أو متشققة.","خلل في صمام أو جزء من النظام."],checks:["تأكد من إحكام غطاء الوقود وسلامة جلده.","افحص الخراطيم والوصلات الظاهرة.","استخدم اختبار دخان EVAP بالطريقة المعتمدة عند الحاجة."],risk:"لا تستخدم لهبًا أو مصدر شرر قرب أبخرة الوقود."},
+P0442:{name:"تسريب صغير في نظام EVAP",meaning:"رصد النظام تسريبًا صغيرًا في دائرة أبخرة الوقود.",causes:["غطاء خزان الوقود أو جلدة الغطاء.","تشقّق صغير في خرطوم أو وصلة.","صمام تطهير أو تهوية لا يغلق كما ينبغي."],checks:["افحص غطاء الخزان وجلدة الإحكام.","افحص خراطيم ووصلات EVAP.","نفذ اختبار دخان عند الحاجة."],risk:"أبعد مصادر الشرر عن نظام الوقود."},
+P0117:{name:"إشارة منخفضة من حساس حرارة سائل التبريد",meaning:"رصد الكمبيوتر جهد إشارة منخفضًا في دائرة حساس حرارة سائل التبريد؛ قد ينتج عن الحساس أو الدائرة.",causes:["تماس في دائرة الإشارة.","خلل في الحساس.","مشكلة في الموصل أو الأسلاك."],checks:["قارن قراءة ECT بحرارة الجو والمحرك بارد.","افحص الموصل والضفيرة.","اختبر الدائرة والحساس حسب مخطط المصنع."],risk:"راقب مؤشر الحرارة؛ أوقف المحرك بأمان إذا ظهرت حرارة مرتفعة."},
+P0118:{name:"إشارة مرتفعة من حساس حرارة سائل التبريد",meaning:"رصد الكمبيوتر جهد إشارة مرتفعًا في دائرة حساس حرارة سائل التبريد.",causes:["قطع أو مقاومة عالية في الدائرة.","خلل في الحساس أو الموصل.","مشكلة في الأرضي أو الأسلاك."],checks:["قارن قراءة ECT بحرارة الجو والمحرك بارد.","افحص الموصل والأسلاك.","اختبر الدائرة وفق مخطط المصنع."],risk:"لا تعتمد على قراءة واحدة إذا كان هناك ارتفاع حرارة فعلي."}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function switchTab(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='codes')renderCodes($('searchCode').value);if(id==='history')renderHistory()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function renderCodes(q=''){const term=q.trim().toUpperCase();$('codeList').innerHTML=Object.entries(DB).filter(([k,v])=>(k+' '+v.name+' '+v.meaning).toUpperCase().includes(term)).map(([k,v])=>`<div class="report"><div class="result-head"><strong>${k} — ${esc(v.name)}</strong><button class="btn secondary small" onclick="useCode('${k}')">استخدم الكود</button></div><p>${esc(v.meaning)}</p></div>`).join('')||'<p>لا توجد نتيجة في المكتبة الحالية.</p>'}
+$('searchCode').addEventListener('input',e=>renderCodes(e.target.value));
+function useCode(code){$('code').value=code;switchTab('diagnose');$('code').focus()}
+function renderDiagnosis(code,symptom){const v=DB[code];let out=$('result');out.classList.remove('hidden');if(!v){out.innerHTML=`<span class="tag warn">الكود غير موجود في المكتبة الأولية</span><h2>لم يتوفر شرح موثوق لهذا الرمز داخل النسخة</h2><p>الكود <b>${esc(code)}</b> لم تتم إضافته بعد. لا يمكن استنتاج القطعة التالفة من الرمز وحده. احتفظ ببيانات الفحص وارجع إلى دليل المصنع أو فني تشخيص.</p><div class="warning">لا تمسح الكود قبل حفظ بياناته وFreeze Frame، ولا تستبدل أي قطعة اعتمادًا على التخمين.</div>`;return}
+out.innerHTML=`<div class="result-head"><span class="tag">شرح كود ${code}</span><span class="tag warn">احتمالات تحتاج تأكيد</span></div><h2>${esc(v.name)}</h2><p>${esc(v.meaning)}</p><div class="metric"><div><b>السيارة المدخلة</b><span>${esc($('make').value)} ${esc($('model').value)} ${esc($('year').value)} — ${esc($('engine').value)}</span></div><div><b>ظرف ظهور العَرَض</b><span>${esc($('condition').value||'غير محدد')}</span></div></div><h3>أسباب محتملة وليست تشخيصًا مؤكدًا</h3><ul>${v.causes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>اختبارات مقترحة بالترتيب</h3><ol>${v.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${symptom?`<h3>العَرَض الذي أدخلته</h3><p>${esc(symptom)}</p>`:''}<div class="warning">${esc(v.risk)}</div><p class="note">لم يتم الاتصال بكمبيوتر السيارة أو قراءة Live Data/Freeze Frame. هذا شرح أولي للكود فقط، ويجب مطابقة الاختبارات مع دليل الصيانة الخاص برقم الهيكل والسوق.</p><button class="btn secondary" id="saveReport">حفظ التقرير في السجل</button>`;
+$('saveReport').addEventListener('click',saveReport);
+}
+function diagnose(){const code=$('code').value.trim().toUpperCase();if(!/^[PBCU][0-9A-F]{4}$/.test(code)){ $('result').classList.remove('hidden');$('result').innerHTML='<h2>تحقق من صيغة الكود</h2><p>أدخل رمزًا من خمسة أحرف/أرقام مثل P0335 أو P0300.</p>';return}
+renderDiagnosis(code,$('symptom').value.trim());$('result').scrollIntoView({behavior:'smooth',block:'start'});window.lastReport={code,make:$('make').value,model:$('model').value,year:$('year').value,engine:$('engine').value,symptom:$('symptom').value,condition:$('condition').value,date:new Date().toLocaleString('ar-SA')}}
+$('run').addEventListener('click',diagnose);
+function saveReport(){if(!window.lastReport)return;let a=[];try{a=JSON.parse(localStorage.getItem('shakhesReports')||'[]')}catch(e){}a.unshift(window.lastReport);localStorage.setItem('shakhesReports',JSON.stringify(a.slice(0,50)));$('saveReport').textContent='تم حفظ التقرير';$('saveReport').disabled=true}
+function renderHistory(){let a=[];try{a=JSON.parse(localStorage.getItem('shakhesReports')||'[]')}catch(e){}$('historyList').innerHTML=a.length?a.map(x=>`<div class="report"><strong>${esc(x.code)} — ${esc(x.make)} ${esc(x.model)} ${esc(x.year)}</strong><p>${esc(x.engine)} • ${esc(x.date)}</p><p>${esc(x.symptom||'لا يوجد وصف أعراض')}</p></div>`).join(''):'<p>لا توجد تقارير محفوظة حتى الآن.</p>'}
+$('clearHistory').addEventListener('click',()=>{if(confirm('هل تريد مسح جميع التقارير المحفوظة على هذا الجهاز؟')){localStorage.removeItem('shakhesReports');renderHistory()}});
+renderCodes();
+</script></body></html>
