@@ -34,3 +34,10 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+          name: Build APK
+
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+
+        uses: actions/upload-artifact@v4
